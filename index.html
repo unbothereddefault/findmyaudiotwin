@@ -325,6 +325,224 @@ auth.onAuthStateChanged(user => {
     }
 });
 </script>
+<section id="audio-twin-form">
 
+<style>
+#audio-twin-form {
+  background: #111;
+  color: #d0ff65;
+  padding: 25px 18px;
+  font-family: Arial, sans-serif;
+  border-radius: 15px;
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+#audio-twin-form h2 {
+  text-align: center;
+  font-size: 27px;
+}
+
+#audio-twin-form p {
+  text-align: center;
+  color: #ccc;
+}
+
+#audio-twin-form label {
+  display: block;
+  margin-top: 17px;
+  font-weight: bold;
+}
+
+#audio-twin-form input,
+#audio-twin-form select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+  box-sizing: border-box;
+}
+
+#audio-twin-form button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  background: #d0ff65;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+}
+
+#twin-status {
+  margin-top: 15px;
+  text-align: center;
+}
+</style>
+
+<h2>🎧 Find Your Audio Twin</h2>
+
+<p>Upload your Spotify Wrapped results
+and discover your music soulmate.</p>
+
+<form id="twinSubmission">
+
+<label>My Audio Twin Location</label>
+<input type="text" id="location"
+placeholder="City and country (optional)">
+
+<label>Age</label>
+<input type="number" id="age"
+min="18" max="100" required>
+
+<label>Star Sign</label>
+<select id="starSign" required>
+<option value="">Choose your star sign</option>
+<option>Aries</option>
+<option>Taurus</option>
+<option>Gemini</option>
+<option>Cancer</option>
+<option>Leo</option>
+<option>Virgo</option>
+<option>Libra</option>
+<option>Scorpio</option>
+<option>Sagittarius</option>
+<option>Capricorn</option>
+<option>Aquarius</option>
+<option>Pisces</option>
+</select>
+
+<label>When do you usually listen?</label>
+<select id="listeningTime" required>
+<option value="">Choose listening time</option>
+<option>Morning</option>
+<option>Afternoon</option>
+<option>Evening</option>
+<option>Night</option>
+</select>
+
+<label>Spotify Joining Year</label>
+<input type="number" id="joinYear"
+min="2008" max="2026" required>
+
+<label>Top Music Genre</label>
+<input type="text" id="genre"
+placeholder="e.g. Trap Soul" required>
+
+<label>Your Top Artists</label>
+<input type="text" id="artists"
+placeholder="Separate artists with commas"
+required>
+
+<label>Shared Songs (optional)</label>
+<input type="text" id="songs"
+placeholder="Songs you share with your twin">
+
+<hr style="margin-top:25px;border-color:#444">
+
+<h3>Upload Your Spotify Wrapped Screenshots</h3>
+
+<label>My Audio Twin</label>
+<input type="file" id="twinImage"
+accept="image/*" required>
+
+<label>How We're Connected</label>
+<input type="file" id="connectionImage"
+accept="image/*">
+
+<label>From Your Twin's Library</label>
+<input type="file" id="libraryImage"
+accept="image/*">
+
+<button type="submit">
+SUBMIT MY AUDIO TWIN
+</button>
+
+</form>
+
+<div id="twin-status"></div>
+
+    </section>
+    <script>
+document.getElementById("twinSubmission")
+.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const status = document.getElementById("twin-status");
+const user = firebase.auth().currentUser;
+
+if (!user) {
+  status.textContent = "Please log in first.";
+  return;
+}
+
+status.textContent = "Uploading your results...";
+
+try {
+
+const files = {
+  twin: document.getElementById("twinImage").files[0],
+  connection: document.getElementById("connectionImage").files[0],
+  library: document.getElementById("libraryImage").files[0]
+};
+
+const imageURLs = {};
+
+for (const key in files) {
+  if (files[key]) {
+    if (files[key].size > 5 * 1024 * 1024) {
+      throw new Error("Each image must be under 5MB.");
+    }
+
+    const path = "audioTwins/" + user.uid + "/" +
+      key + "_" + Date.now();
+
+    const ref = firebase.storage().ref(path);
+
+    await ref.put(files[key]);
+
+    imageURLs[key] = path;
+  }
+}
+
+const data = {
+  userId: user.uid,
+  location: document.getElementById("location").value,
+  age: Number(document.getElementById("age").value),
+  starSign: document.getElementById("starSign").value,
+  listeningTime: document.getElementById("listeningTime").value,
+  joinYear: Number(document.getElementById("joinYear").value),
+  genre: document.getElementById("genre").value,
+  artists: document.getElementById("artists").value,
+  songs: document.getElementById("songs").value,
+  images: imageURLs,
+  submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+};
+
+await firebase.firestore()
+.collection("audioTwinSubmissions")
+.add(data);
+
+status.textContent =
+"Your Audio Twin results have been submitted! 🎧";
+
+document.getElementById("twinSubmission").reset();
+
+} catch(error) {
+
+console.error(error);
+
+status.textContent =
+"Submission failed: " + error.message;
+
+}
+
+});
+    </script>
 </body>
 </html>

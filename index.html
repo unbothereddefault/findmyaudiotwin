@@ -6,11 +6,7 @@
 <title>FindMyAudioTwin</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
     font-family: Arial, sans-serif;
@@ -25,112 +21,107 @@ header {
     align-items: center;
 }
 
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    color: #1DB954;
-}
+.logo { color: #1DB954; font-size: 21px; font-weight: bold; }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 18px;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #1DB954;
+    margin-left: 15px;
 }
 
 .hero {
     text-align: center;
-    padding: 100px 20px 90px;
+    padding: 85px 20px;
     background: radial-gradient(circle at top, #183b27, #080808 70%);
 }
 
-.hero h1 {
-    font-size: clamp(38px, 8vw, 65px);
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: #1DB954;
-}
+.hero h1 { font-size: clamp(38px, 8vw, 60px); margin-bottom: 20px; }
+.hero h1 span { color: #1DB954; }
 
 .hero p {
     color: #b3b3b3;
-    font-size: 17px;
-    line-height: 1.6;
     max-width: 550px;
     margin: auto;
+    line-height: 1.6;
 }
 
-.button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 15px 30px;
-    border-radius: 30px;
-    background: #1DB954;
-    color: #000;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.button:hover {
-    background: #1ed760;
-    transform: scale(1.05);
-}
-
-section {
-    padding: 65px 8%;
-    text-align: center;
-}
-
-h2 {
-    font-size: 30px;
-    margin-bottom: 35px;
-}
+section { padding: 55px 8%; text-align: center; }
+h2 { margin-bottom: 25px; }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
 }
 
 .card {
     background: #181818;
-    padding: 30px 20px;
-    border-radius: 16px;
+    padding: 25px;
+    border-radius: 14px;
     border: 1px solid #303030;
-    transition: 0.3s;
 }
 
-.card:hover {
-    border-color: #1DB954;
-    transform: translateY(-5px);
-}
+.card h3 { color: #1DB954; margin-bottom: 12px; }
+.card p { color: #b3b3b3; line-height: 1.5; }
 
-.card h3 {
-    color: #1DB954;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: #b3b3b3;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.join {
+.auth {
     background: #121212;
 }
 
-.join p {
-    color: #b3b3b3;
-    line-height: 1.6;
-    max-width: 550px;
+.auth-box {
+    max-width: 420px;
     margin: auto;
+    background: #181818;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #303030;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border-radius: 7px;
+    border: 1px solid #444;
+    background: #080808;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #1DB954;
+    color: black;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover { background: #1ed760; }
+
+.secondary {
+    background: #333;
+    color: white;
+}
+
+#status {
+    margin-top: 18px;
+    color: #1DB954;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#account {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #222;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
 }
 
 footer {
@@ -138,17 +129,7 @@ footer {
     padding: 25px;
     color: #777;
     font-size: 13px;
-}
-
-@media(max-width: 500px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav a {
-        margin: 0 8px;
-    }
+    line-height: 1.6;
 }
 </style>
 </head>
@@ -165,13 +146,10 @@ footer {
 
 <div class="hero">
     <h1>Find Your <span>Audio Twin.</span></h1>
-
     <p>
         Somewhere in the world, someone hears what you hear.
-        Discover the person Spotify says shares your musical taste.
+        Discover the person who shares your musical taste.
     </p>
-
-    <a href="#join" class="button">Find My Audio Twin</a>
 </div>
 
 <section id="how">
@@ -180,45 +158,173 @@ footer {
     <div class="cards">
         <div class="card">
             <h3>01. Discover</h3>
-            <p>Find out who Spotify identifies as your Audio Twin.</p>
+            <p>Find your Spotify Audio Twin.</p>
         </div>
 
         <div class="card">
             <h3>02. Submit</h3>
-            <p>Share your Audio Twin result with our community.</p>
+            <p>Share your Audio Twin result.</p>
         </div>
 
         <div class="card">
             <h3>03. Match</h3>
-            <p>Search for people with the same Audio Twin result.</p>
+            <p>Find people with the same Audio Twin.</p>
         </div>
 
         <div class="card">
             <h3>04. Connect</h3>
-            <p>Connect with your musical match anywhere in the world.</p>
+            <p>Connect with your musical match.</p>
         </div>
     </div>
 </section>
 
-<section class="join" id="join">
-    <h2>Your Twin Is Out There.</h2>
+<section class="auth" id="join">
+    <h2>Join FindMyAudioTwin</h2>
 
-    <p>
-        Ready to discover who shares your musical DNA?
-        Join the FindMyAudioTwin community and start your search.
-    </p>
+    <div class="auth-box">
 
-    <a href="javascript:void(0)" class="button"
-       onclick="alert('Submissions are coming soon! Stay tuned.')">
-       Get Started
-    </a>
+        <h3>Create an account</h3>
+
+        <input id="name" type="text" placeholder="Your name">
+        <input id="email" type="email" placeholder="Email address">
+        <input id="password" type="password" placeholder="Password (minimum 6 characters)">
+
+        <button id="register">Create Account</button>
+
+        <hr style="margin:25px 0;border-color:#333;">
+
+        <h3>Already have an account?</h3>
+
+        <button id="login" class="secondary">Log In</button>
+
+        <button id="google" class="secondary">Continue with Google</button>
+
+        <div id="status" aria-live="polite"></div>
+
+        <div id="account">
+            <h3>Welcome!</h3>
+            <p id="userInfo"></p>
+            <button id="logout" class="secondary">Log Out</button>
+        </div>
+
+    </div>
 </section>
 
 <footer>
     © 2026 FindMyAudioTwin. Made for music lovers.
-    <br><br>
+    <br>
     Matches are based on voluntary user submissions, not live tracking.
 </footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyAMCav8cYqwmldL00p1fRjbuqxdnZqFqYU",
+    authDomain: "findmyaudiotwin-d31ef.firebaseapp.com",
+    projectId: "findmyaudiotwin-d31ef",
+    storageBucket: "findmyaudiotwin-d31ef.firebasestorage.app",
+    messagingSenderId: "632929890823",
+    appId: "1:632929890823:web:fe7c3a96a4331acef1b0a2",
+    measurementId: "G-614N3QBLY8"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const status = document.getElementById("status");
+
+function showMessage(message) {
+    status.textContent = message;
+}
+
+async function saveProfile(user, name) {
+    await db.collection("users").doc(user.uid).set({
+        name: name || user.displayName || "Music lover",
+        email: user.email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+}
+
+document.getElementById("register").addEventListener("click", async () => {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!name || !email || !password) {
+        showMessage("Please fill in all fields.");
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage("Password must be at least 6 characters.");
+        return;
+    }
+
+    try {
+        const result = await auth.createUserWithEmailAndPassword(email, password);
+        await result.user.updateProfile({ displayName: name });
+        await saveProfile(result.user, name);
+        showMessage("Account created successfully!");
+    } catch (error) {
+        showMessage(error.message);
+    }
+});
+
+document.getElementById("login").addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        showMessage("Enter your email and password.");
+        return;
+    }
+
+    try {
+        await auth.signInWithEmailAndPassword(email, password);
+        showMessage("Login successful!");
+    } catch (error) {
+        showMessage(error.message);
+    }
+});
+
+document.getElementById("google").addEventListener("click", async () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
+
+    try {
+        const result = await auth.signInWithPopup(provider);
+        await saveProfile(result.user);
+        showMessage("Google sign-in successful!");
+    } catch (error) {
+        showMessage(error.message);
+    }
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+    try {
+        await auth.signOut();
+        showMessage("You have logged out.");
+    } catch (error) {
+        showMessage(error.message);
+    }
+});
+
+auth.onAuthStateChanged(user => {
+    const account = document.getElementById("account");
+
+    if (user) {
+        account.style.display = "block";
+        document.getElementById("userInfo").textContent =
+            (user.displayName || "Music lover") + " — " + user.email;
+    } else {
+        account.style.display = "none";
+    }
+});
+</script>
 
 </body>
 </html>

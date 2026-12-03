@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindMyAudioTwin</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #1DB954;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #1DB954;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px 90px;
+    background: radial-gradient(circle at top, #183b27, #080808 70%);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #1DB954;
+}
+
+.hero p {
+    color: #b3b3b3;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 550px;
+    margin: auto;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    background: #1DB954;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #1ed760;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #181818;
+    padding: 30px 20px;
+    border-radius: 16px;
+    border: 1px solid #303030;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #1DB954;
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #1DB954;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b3b3b3;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.join {
+    background: #121212;
+}
+
+.join p {
+    color: #b3b3b3;
+    line-height: 1.6;
+    max-width: 550px;
+    margin: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FindMyAudioTwin</div>
+    <nav>
+        <a href="#how">How it works</a>
+        <a href="#join">Join</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Find Your <span>Audio Twin.</span></h1>
+
+    <p>
+        Somewhere in the world, someone hears what you hear.
+        Discover the person Spotify says shares your musical taste.
+    </p>
+
+    <a href="#join" class="button">Find My Audio Twin</a>
+</div>
+
+<section id="how">
+    <h2>How It Works</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>01. Discover</h3>
+            <p>Find out who Spotify identifies as your Audio Twin.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Submit</h3>
+            <p>Share your Audio Twin result with our community.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Match</h3>
+            <p>Search for people with the same Audio Twin result.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Connect</h3>
+            <p>Connect with your musical match anywhere in the world.</p>
+        </div>
+    </div>
+</section>
+
+<section class="join" id="join">
+    <h2>Your Twin Is Out There.</h2>
+
+    <p>
+        Ready to discover who shares your musical DNA?
+        Join the FindMyAudioTwin community and start your search.
+    </p>
+
+    <a href="javascript:void(0)" class="button"
+       onclick="alert('Submissions are coming soon! Stay tuned.')">
+       Get Started
+    </a>
+</section>
+
+<footer>
+    © 2026 FindMyAudioTwin. Made for music lovers.
+    <br><br>
+    Matches are based on voluntary user submissions, not live tracking.
+</footer>
+
+</body>
+</html>
